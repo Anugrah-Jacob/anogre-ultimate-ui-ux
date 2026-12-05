@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Book a table | Ember</title>
+<style>
+:root { color-scheme: light dark; }
+button { min-block-size: 2.75rem; padding-inline: 1.25rem; font-size: 1rem; transition: background-color .15s, scale .15s; }
+button:hover { background: #eee; }
+button:focus-visible { outline: 3px solid CanvasText; outline-offset: 2px; }
+.hero { min-height: 100dvh; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header><nav aria-label="Primary"><a href="/">Home</a></nav></header>
+<main>
+  <h1>Book a table in 20 seconds</h1>
+  <img src="hero.jpg" alt="Candlelit dining room" width="1200" height="600" fetchpriority="high">
+  <form method="post" action="/book">
+    <label for="em">Email</label>
+    <input id="em" name="email" type="email" autocomplete="email" required>
+    <label for="zip">Postal code</label>
+    <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code">
+    <button type="submit">Reserve</button>
+  </form>
+</main>
+<footer><a href="/privacy">Privacy policy</a></footer>
+</body></html>

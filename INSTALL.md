@@ -1,0 +1,30 @@
+# Install
+
+Plain Markdown plus one optional Python script (standard library only, Python 3.8+).
+
+| Tool | How |
+|---|---|
+| Agents with skill folders | Copy this folder to the agent's skills directory (for example `~/.claude/skills/anogre-ultimate-ui-ux/` or `.claude/skills/anogre-ultimate-ui-ux/`). `SKILL.md` is the entry point. |
+| Agents that read `AGENTS.md` | Copy `AGENTS.md` (single self-contained file) to your project root. |
+| Gemini CLI / Claude-style memory files | Save `AGENTS.md` as `GEMINI.md` or `CLAUDE.md`. |
+| Cursor | Save `AGENTS.md` as `.cursor/rules/anogre-ui-ux.mdc` with frontmatter `alwaysApply: true`. |
+| Copilot | Save as `.github/copilot-instructions.md`. |
+| Any chat without files | Paste `AGENTS.md` as the system prompt. |
+
+Audit script: `python3 scripts/audit.py path/to/project` (add `--json` or `--strict`).
+
+Part selector: `python3 scripts/route.py "task" --detect .` (prints which references to load).
+
+Rendered UX tests (optional): `pip install playwright && playwright install chromium`, then `python3 scripts/uxtest.py <url-or-file> --out ux-report` or add `--flow flow.json`. Without Playwright the scripts print a clear message and the agent falls back to the static audit.
+
+## npm
+
+```
+npx anogre-ui-ux init                 # skill folder into .claude/skills
+npx anogre-ui-ux init --agent all     # AGENTS.md, Cursor, Copilot too
+npx anogre-ui-ux route "build a SaaS billing page" --detect .
+npx anogre-ui-ux audit .
+npx anogre-ui-ux test index.html --out ux-report
+```
+Publish: `npm publish` (check the name is free first with `npm view anogre-ultimate-ui-ux`).
+

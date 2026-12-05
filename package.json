@@ -1,0 +1,18 @@
+{
+  "name": "anogre-ultimate-ui-ux",
+  "version": "1.0.0",
+  "description": "Open-source, agent-agnostic UI/UX skill for building usable SaaS products and websites: behavior model, anti-slop identity, stack adapters, audit and UX test tooling.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Anugrah-Jacob/anogre-ultimate-ui-ux.git"
+  },
+  "homepage": "https://github.com/Anugrah-Jacob/anogre-ultimate-ui-ux#readme",
+  "bugs": {
+    "url": "https://github.com/Anugrah-Jacob/anogre-ultimate-ui-ux/issues"
+  },
+  "keywords": ["ui", "ux", "design", "skill", "agent", "ai", "saas", "accessibility", "agents-md", "cursor", "claude", "copilot", "gemini"],
+  "license": "MIT",
+  "bin": { "anogre-ui-ux": "bin/cli.js" },
+  "files": ["bin", "SKILL.md", "AGENTS.md", "README.md", "INSTALL.md", "LICENSE", "references", "assets", "scripts", "evals"],
+  "engines": { "node": ">=16" }
+}
