@@ -21,9 +21,10 @@ Plain Markdown plus Python 3 standard library (Playwright only for rendered test
 
 ## Quick start
 
-1. Install (see `INSTALL.md`).
-2. Ask your agent for any UI task. It routes, writes an intent brief and Expectation Table, builds from tokens, then tests.
-3. By hand: `python3 scripts/route.py "your task" --detect .`, `python3 scripts/audit.py .`, `python3 scripts/uxtest.py index.html`.
+1. Install the npm package: `npm i anogre-ultimate-ui-ux` (see [`INSTALL.md`](INSTALL.md) for all options).
+2. Run the CLI with `npx anogre-ui-ux init` to install the skill for your agent.
+3. Ask your agent for any UI task. It routes, writes an intent brief and Expectation Table, builds from tokens, then tests.
+4. By hand: `python3 scripts/route.py "your task" --detect .`, `python3 scripts/audit.py .`, `python3 scripts/uxtest.py index.html`.
 
 ## Contributing
 

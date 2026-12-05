@@ -19,6 +19,14 @@ Rendered UX tests (optional): `pip install playwright && playwright install chro
 
 ## npm
 
+Install the package in your project:
+
+```sh
+npm i anogre-ultimate-ui-ux
+```
+
+Then run the CLI with `npx`:
+
 ```
 npx anogre-ui-ux init                 # skill folder into .claude/skills
 npx anogre-ui-ux init --agent all     # AGENTS.md, Cursor, Copilot too
@@ -26,5 +34,9 @@ npx anogre-ui-ux route "build a SaaS billing page" --detect .
 npx anogre-ui-ux audit .
 npx anogre-ui-ux test index.html --out ux-report
 ```
-Publish: `npm publish` (check the name is free first with `npm view anogre-ultimate-ui-ux`).
 
+Alternatively, run commands with `npm exec anogre-ui-ux -- <command>`. For example:
+
+```sh
+npm exec anogre-ui-ux -- route "build a SaaS billing page" --detect .
+```
