@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" role="img" aria-labelledby="title desc">
+  <title id="title">Anogre mark</title>
+  <desc id="desc">An open blue curve with a teal rising arrow and cyan cursor.</desc>
+  <path
+    d="M94 25C82 18 68 16 54 20 29 27 15 47 15 70c0 25 17 46 41 52 18 5 35 0 47-13"
+    fill="none"
+    stroke="#2455C7"
+    stroke-linecap="round"
+    stroke-width="14"
+  />
+  <path
+    d="m60 75 40-40"
+    fill="none"
+    stroke="#087F8C"
+    stroke-linecap="round"
+    stroke-width="14"
+  />
+  <path d="m82 33 23-8-7 24" fill="none" stroke="#087F8C" stroke-linecap="round" stroke-linejoin="round" stroke-width="10" />
+  <path
+    d="m58 63 12 43 11-13 13 14 9-9-14-13 16-7L58 63Z"
+    fill="#12B8C6"
+    stroke="#fff"
+    stroke-linejoin="round"
+    stroke-width="4"
+  />
+</svg>

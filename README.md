@@ -1,5 +1,7 @@
 # Anogre Ultimate UI/UX
 
+![Anogre Ultimate UI/UX logo](assets/logo.svg)
+
 An open-source skill that makes any AI agent build real, usable SaaS products and websites: intent-first UX, a model of user behavior and expectations, committed visual identity (no generic AI look), accessible and fast code, and UX tests the agent can run itself.
 
 [Product page](https://anogre.com/products/ultimate-ui-ux) · [npm package](https://www.npmjs.com/package/anogre-ultimate-ui-ux) · [GitHub repository](https://github.com/Anugrah-Jacob/anogre-ultimate-ui-ux)

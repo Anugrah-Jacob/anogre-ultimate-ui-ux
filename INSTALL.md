@@ -25,6 +25,8 @@ Install the package in your project:
 npm i anogre-ultimate-ui-ux
 ```
 
+The package includes `assets/logo.svg` (wordmark) and `assets/logo-mark.svg` (standalone mark) for reuse.
+
 Then run the CLI with `npx`:
 
 ```
