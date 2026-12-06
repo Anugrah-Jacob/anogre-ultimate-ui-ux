@@ -24,6 +24,7 @@ node bin/cli.js --help
 Run the relevant checks before opening a pull request:
 
 ```sh
+python3 -m unittest discover -s tests -v
 python3 scripts/audit.py evals/fixtures/good.html
 python3 scripts/route.py "build a SaaS billing settings page" --json
 npm pack --dry-run

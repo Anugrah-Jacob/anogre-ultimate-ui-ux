@@ -17,6 +17,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: node bin/cli.js --help
+      - run: python3 -m unittest discover -s tests -v
       - run: python3 scripts/audit.py evals/fixtures/good.html
       - run: python3 scripts/route.py "build a SaaS billing settings page" --json
       - run: npm pack --dry-run
