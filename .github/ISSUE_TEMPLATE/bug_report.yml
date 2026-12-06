@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a reproducible problem with Anogre or its tools
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Before submitting, search open issues for the same problem.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the problem in plain language.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the command or prompt and the smallest useful example.
+      placeholder: |
+        1. Run ...
+        2. With ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Node/Python version, operating system, and relevant framework or browser.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Remove secrets and personal information before sharing logs.
+      render: text

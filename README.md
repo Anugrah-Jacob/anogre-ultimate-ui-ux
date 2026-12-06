@@ -2,48 +2,55 @@
 
 ![Anogre Ultimate UI/UX logo](assets/logo.svg)
 
-## Install
+**Build interfaces people can use—not just screens that look finished.**
 
-```sh
-npm i anogre-ultimate-ui-ux
-```
-
-Then install the skill for your AI agent:
-
-```sh
-npx anogre-ui-ux init
-```
-
-An open-source skill that makes any AI agent build real, usable SaaS products and websites: intent-first UX, a model of user behavior and expectations, committed visual identity (no generic AI look), accessible and fast code, and UX tests the agent can run itself.
+AI-generated interfaces can look polished while missing users' needs, accessible interactions, and the states that make a product reliable. Anogre gives your AI agent a practical process to understand the task, make clear design decisions, build with your existing stack, and check its work.
 
 [Product page](https://anogre.com/products/ultimate-ui-ux) · [npm package](https://www.npmjs.com/package/anogre-ultimate-ui-ux) · [GitHub repository](https://github.com/Anugrah-Jacob/anogre-ultimate-ui-ux)
 
-## What is inside
+## Get started
 
-- `SKILL.md`: the router and operating procedure (selector, priority ladder, behavior model, 8 phases, test levels, checklist).
-- `references/`: 16 on-demand parts (behavior, SaaS, page templates, components, identity and anti-slop, composition and color, motion, context and inclusion, stack adapters, agent UX testing, principles, visual system, product patterns, web platform, mobile and data, process). `references/index.json` maps them.
-- `scripts/route.py`: part selector. Scores your task, prints the mode, detected stack and the few references to load (saves tokens).
-- `scripts/audit.py`: static audit for HTML/CSS (accessibility, semantics, responsiveness, slop tells).
-- `scripts/uxtest.py`: rendered tests with Playwright (overflow, tap targets, contrast, keyboard walk, 200% text, reduced motion, dark mode, CLS/LCP, screenshots) and flow tests from JSON.
-- `assets/tokens.css`, `assets/components.css`: starter tokens and accessible, token-driven components.
-- `evals/`: prompts, rubric and fixtures to regression-test the tooling.
-- `AGENTS.md`: everything merged into one file for tools without skill folders.
+```sh
+npm i anogre-ultimate-ui-ux
+npx anogre-ui-ux init
+```
 
-## Works with any agent and stack
+Then ask your agent to build or improve an interface. The installer supports skill-folder agents, `AGENTS.md`, Cursor, Copilot, Gemini, and other tools. See [INSTALL.md](INSTALL.md) for all options.
 
-Plain Markdown plus Python 3 standard library (Playwright only for rendered tests). The skill detects the project's stack and design system first and translates tokens to it (web frameworks, Tailwind, component libraries, server-rendered, React Native, Flutter, SwiftUI, Compose, .NET).
+## What it helps your agent do
 
-## Quick start
+- **Understand the person and task first:** map expectations, likely actions, failure reactions, and recovery.
+- **Choose a distinct direction:** avoid generic layouts and explain design choices for the intended audience.
+- **Build complete product flows:** use guidance for SaaS, forms, dashboards, settings, onboarding, and more.
+- **Check the result:** run static audits and optional browser and flow tests for accessibility and usability.
+- **Respect your stack:** detect existing frameworks and design systems, then extend them instead of replacing them.
 
-1. Install the package with `npm i anogre-ultimate-ui-ux`.
-2. Run `npx anogre-ui-ux init` to install the skill for your agent.
-3. Ask your agent for any UI task. It routes, writes an intent brief and Expectation Table, builds from tokens, then tests.
-4. By hand: `python3 scripts/route.py "your task" --detect .`, `python3 scripts/audit.py .`, `python3 scripts/uxtest.py index.html`.
+## Run the tools
+
+```sh
+npx anogre-ui-ux route "build a billing settings page" --detect .
+npx anogre-ui-ux audit .
+npx anogre-ui-ux test index.html
+```
+
+The route and audit tools use Python 3. Browser tests additionally need Playwright and Chromium. The static audit is a fast first pass, not a substitute for testing with real users and assistive technology.
+
+## Project contents
+
+- `SKILL.md` and `AGENTS.md`: the workflow and a self-contained version for tools that read agent instructions.
+- `references/`: 17 focused guides on behavior, visual design, accessibility, product patterns, typography, and technology stacks.
+- `scripts/`: task router, static HTML/CSS audit, and optional Playwright UX tests.
+- `assets/`: starter design tokens, accessible components, and the Anogre logo.
+- `evals/`: evaluation prompts, rubric, and test fixtures.
 
 ## Contributing
 
-Issues and pull requests are welcome on [GitHub](https://github.com/Anugrah-Jacob/anogre-ultimate-ui-ux). Add a failing fixture to `evals/fixtures` with every new audit rule, and keep guidance concrete, testable and short.
+Contributions to code, docs, tests, and design are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) to set up the project and run checks. New contributors can start with [a good first issue](https://github.com/Anugrah-Jacob/anogre-ultimate-ui-ux/issues/1), or browse [good first issues](https://github.com/Anugrah-Jacob/anogre-ultimate-ui-ux/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and [help wanted](https://github.com/Anugrah-Jacob/anogre-ultimate-ui-ux/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+
+Useful first contributions include adding a regression fixture for a real UI pattern, improving an install or command example, and testing guidance against a different framework or agent.
+
+Please follow our [Code of Conduct](CODE_OF_CONDUCT.md). Bugs, ideas, and questions can be filed in [GitHub Issues](https://github.com/Anugrah-Jacob/anogre-ultimate-ui-ux/issues).
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. See [LICENSE](LICENSE).
