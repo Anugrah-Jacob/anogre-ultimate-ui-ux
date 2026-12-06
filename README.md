@@ -2,6 +2,18 @@
 
 ![Anogre Ultimate UI/UX logo](assets/logo.svg)
 
+## Install
+
+```sh
+npm i anogre-ultimate-ui-ux
+```
+
+Then install the skill for your AI agent:
+
+```sh
+npx anogre-ui-ux init
+```
+
 An open-source skill that makes any AI agent build real, usable SaaS products and websites: intent-first UX, a model of user behavior and expectations, committed visual identity (no generic AI look), accessible and fast code, and UX tests the agent can run itself.
 
 [Product page](https://anogre.com/products/ultimate-ui-ux) · [npm package](https://www.npmjs.com/package/anogre-ultimate-ui-ux) · [GitHub repository](https://github.com/Anugrah-Jacob/anogre-ultimate-ui-ux)
@@ -23,8 +35,8 @@ Plain Markdown plus Python 3 standard library (Playwright only for rendered test
 
 ## Quick start
 
-1. Install the npm package: `npm i anogre-ultimate-ui-ux` (see [`INSTALL.md`](INSTALL.md) for all options).
-2. Run the CLI with `npx anogre-ui-ux init` to install the skill for your agent.
+1. Install the package with `npm i anogre-ultimate-ui-ux`.
+2. Run `npx anogre-ui-ux init` to install the skill for your agent.
 3. Ask your agent for any UI task. It routes, writes an intent brief and Expectation Table, builds from tokens, then tests.
 4. By hand: `python3 scripts/route.py "your task" --detect .`, `python3 scripts/audit.py .`, `python3 scripts/uxtest.py index.html`.
 

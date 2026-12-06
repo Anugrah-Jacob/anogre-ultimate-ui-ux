@@ -19,15 +19,21 @@ Rendered UX tests (optional): `pip install playwright && playwright install chro
 
 ## npm
 
-Install the package in your project:
+Install the package in your project with the standard npm command:
 
 ```sh
 npm i anogre-ultimate-ui-ux
 ```
 
+Then use its CLI to install the skill files for your agent:
+
+```sh
+npx anogre-ui-ux init
+```
+
 The package includes `assets/logo.svg` (wordmark) and `assets/logo-mark.svg` (standalone mark) for reuse.
 
-Then run the CLI with `npx`:
+Other CLI commands:
 
 ```
 npx anogre-ui-ux init                 # skill folder into .claude/skills
