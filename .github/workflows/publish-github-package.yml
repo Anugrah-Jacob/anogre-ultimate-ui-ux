@@ -1,0 +1,41 @@
+name: Publish GitHub Package
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://npm.pkg.github.com
+          scope: "@anugrah-jacob"
+      - name: Pack scoped GitHub Packages release
+        run: |
+          tarball="$(npm pack --silent --pack-destination "$RUNNER_TEMP")"
+          mkdir -p "$RUNNER_TEMP/github-package"
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP/github-package" --strip-components=1
+          node - "$RUNNER_TEMP/github-package/package.json" <<'NODE'
+          const fs = require("node:fs");
+          const file = process.argv[2];
+          const pkg = JSON.parse(fs.readFileSync(file, "utf8"));
+          pkg.name = "@anugrah-jacob/anogre-ultimate-ui-ux";
+          fs.writeFileSync(file, `${JSON.stringify(pkg, null, 2)}\n`);
+          NODE
+          echo "PACKAGE_DIR=$RUNNER_TEMP/github-package" >> "$GITHUB_ENV"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish to GitHub Packages
+        run: npm publish "$PACKAGE_DIR" --access public --registry=https://npm.pkg.github.com
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

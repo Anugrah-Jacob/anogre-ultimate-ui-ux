@@ -17,6 +17,8 @@ npx anogre-ui-ux init
 
 Then ask your agent to build or improve an interface. The installer supports skill-folder agents, `AGENTS.md`, Cursor, Copilot, Gemini, and other tools. See [INSTALL.md](INSTALL.md) for all options.
 
+GitHub Packages is also available as a scoped alternative: `npm i @anugrah-jacob/anogre-ultimate-ui-ux`. See [INSTALL.md](INSTALL.md#github-packages-optional) for registry authentication.
+
 ## What it helps your agent do
 
 - **Understand the person and task first:** map expectations, likely actions, failure reactions, and recovery.

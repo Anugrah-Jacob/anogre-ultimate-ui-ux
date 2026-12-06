@@ -48,3 +48,20 @@ Alternatively, run commands with `npm exec anogre-ui-ux -- <command>`. For examp
 ```sh
 npm exec anogre-ui-ux -- route "build a SaaS billing page" --detect .
 ```
+
+### GitHub Packages (optional)
+
+GitHub Releases automatically publish the package to GitHub Packages under this scoped name:
+
+```sh
+npm i @anugrah-jacob/anogre-ultimate-ui-ux --registry=https://npm.pkg.github.com
+```
+
+GitHub Packages requires authentication. Create a GitHub personal access token (classic) with `read:packages`, then add the following to your user-level `~/.npmrc`. Never commit this token or put it in a project's `.npmrc`.
+
+```ini
+@anugrah-jacob:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
+```
+
+The unscoped npmjs install command above remains the recommended quick start.
