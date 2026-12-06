@@ -17,7 +17,7 @@ npx anogre-ui-ux init
 
 Then ask your agent to build or improve an interface. The installer supports skill-folder agents, `AGENTS.md`, Cursor, Copilot, Gemini, and other tools. See [INSTALL.md](INSTALL.md) for all options.
 
-GitHub Packages is also available as a scoped alternative: `npm i @anugrah-jacob/anogre-ultimate-ui-ux`. See [INSTALL.md](INSTALL.md#github-packages-optional) for registry authentication.
+The unscoped npmjs package is the ready-to-use install. A separate scoped GitHub Packages release is configured; it will be available after the repository's GitHub Actions publishing workflow runs. See [INSTALL.md](INSTALL.md#github-packages-optional) for details.
 
 ## What it helps your agent do
 

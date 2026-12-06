@@ -51,13 +51,13 @@ npm exec anogre-ui-ux -- route "build a SaaS billing page" --detect .
 
 ### GitHub Packages (optional)
 
-GitHub Releases automatically publish the package to GitHub Packages under this scoped name:
+The repository includes a workflow to publish a scoped package to GitHub Packages when a GitHub Release is published. GitHub Actions must be enabled and the workflow must complete successfully before this install is available:
 
 ```sh
 npm i @anugrah-jacob/anogre-ultimate-ui-ux --registry=https://npm.pkg.github.com
 ```
 
-GitHub Packages requires authentication. Create a GitHub personal access token (classic) with `read:packages`, then add the following to your user-level `~/.npmrc`. Never commit this token or put it in a project's `.npmrc`.
+GitHub Packages requires authentication. After the package has been published, create a GitHub personal access token (classic) with `read:packages`, then add the following to your user-level `~/.npmrc`. Never commit this token or put it in a project's `.npmrc`.
 
 ```ini
 @anugrah-jacob:registry=https://npm.pkg.github.com
