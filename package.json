@@ -1,6 +1,6 @@
 {
   "name": "anogre-ultimate-ui-ux",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Open-source, agent-agnostic UI/UX skill for building usable SaaS products and websites: behavior model, anti-slop identity, stack adapters, audit and UX test tooling.",
   "repository": {
     "type": "git",
