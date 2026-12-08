@@ -19,22 +19,6 @@ Rendered UX tests (optional): `pip install playwright && playwright install chro
 
 ## npm
 
-Install the package in your project with the standard npm command:
-
-```sh
-npm i anogre-ultimate-ui-ux
-```
-
-Then use its CLI to install the skill files for your agent:
-
-```sh
-npx anogre-ui-ux init
-```
-
-The package includes `assets/logo.svg` (wordmark) and `assets/logo-mark.svg` (standalone mark) for reuse.
-
-Other CLI commands:
-
 ```
 npx anogre-ui-ux init                 # skill folder into .claude/skills
 npx anogre-ui-ux init --agent all     # AGENTS.md, Cursor, Copilot too
@@ -42,26 +26,4 @@ npx anogre-ui-ux route "build a SaaS billing page" --detect .
 npx anogre-ui-ux audit .
 npx anogre-ui-ux test index.html --out ux-report
 ```
-
-Alternatively, run commands with `npm exec anogre-ui-ux -- <command>`. For example:
-
-```sh
-npm exec anogre-ui-ux -- route "build a SaaS billing page" --detect .
-```
-
-### GitHub Packages (optional)
-
-The repository includes a workflow to publish a scoped package to GitHub Packages when a GitHub Release is published. GitHub Actions must be enabled and the workflow must complete successfully before this install is available:
-
-```sh
-npm i @anugrah-jacob/anogre-ultimate-ui-ux --registry=https://npm.pkg.github.com
-```
-
-GitHub Packages requires authentication. After the package has been published, create a GitHub personal access token (classic) with `read:packages`, then add the following to your user-level `~/.npmrc`. Never commit this token or put it in a project's `.npmrc`.
-
-```ini
-@anugrah-jacob:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
-```
-
-The unscoped npmjs install command above remains the recommended quick start.
+Publish: `npm publish` (check the name is free first with `npm view anogre-ultimate-ui-ux`).

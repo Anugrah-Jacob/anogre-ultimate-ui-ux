@@ -24,7 +24,9 @@ It prints the mode, the detected stack and the 3-4 references to load, in order,
 | A specific component (menu, dialog, table, form control) | `references/components.md`, `assets/components.css` |
 | Landing page, app genre, onboarding, retention, copy | `references/product-patterns.md` |
 | Spacing, type, color, shadow, icon numbers | `references/visual-system.md`, `assets/tokens.css` |
-| Palette, balance, rhythm, hierarchy by composition | `references/composition-and-color.md` |
+| Palette, balance, rhythm, flow, grids, pattern, shape psychology | `references/composition-and-color.md` |
+| Cards, loading states, skeletons, spinners, progress | `references/cards-and-loading.md` |
+| Icons, copy buttons on code/commands, fonts and type choices | `references/icons-and-type.md`, `assets/enhance.js` |
 | HTML/CSS/JS, a11y, forms, performance | `references/modern-web-platform.md` |
 | Animation, scroll, video, mobile web craft | `references/motion.md` |
 | Native mobile, charts, tables, AI chat UIs | `references/mobile-and-data.md` |
@@ -104,7 +106,7 @@ If a design system, DESIGN.md, tokens or component library exist, read and obey 
 
 **Phase 3 - Tokens.** Color (light and dark), type scale, 4-pt spacing, radius, shadow, motion, z-index. Start from `assets/tokens.css`; translate to the stack with `stacks.md`. No raw hex, magic numbers or ad-hoc durations inside components.
 
-**Phase 4 - Components and states.** Native elements first; each component with default, hover, pressed, focus-visible, disabled, loading, error as relevant (`components.md`, `assets/components.css`). Reuse the project's library.
+**Phase 4 - Components and states.** Native elements first; icons in their usual places with one consistent set (Material Symbols by default), a copy button on every code, command, key and link block (`assets/enhance.js`), and clean fonts (max two families), cards that group one thing, and the right loader for each wait (`cards-and-loading.md`); each component with default, hover, pressed, focus-visible, disabled, loading, error as relevant (`components.md`, `assets/components.css`). Reuse the project's library.
 
 **Phase 5 - Motion.** Purpose, brand expression, cohesion (`motion.md`). Reduced motion honored.
 
@@ -115,6 +117,8 @@ If a design system, DESIGN.md, tokens or component library exist, read and obey 
 ## 7. Verify with tests (agent UX testing)
 
 Use the highest level your environment allows; details in `references/agent-ux-testing.md`.
+
+**Browser control: use the agent's own browser tools first** (built-in browser, browser extension, Playwright/DevTools tool, computer use) to open the page, resize, screenshot, read the console and tab through it. `uxtest.py --print-js` and `--checklist` give any browser the same checks. Only if the agent has no browser, run `uxtest.py` (our own headless Playwright); if that is missing too, run the static audit and say rendering was not tested.
 
 | Level | Command or method | Needs |
 |---|---|---|
@@ -135,6 +139,9 @@ Look at the screenshots. Fix, rerun, then report. With no shell, apply the check
 - Targets 44x44 on touch (24 absolute minimum); primary mobile action in the thumb zone.
 - Durations: micro 100-200 ms, components 200-300 ms, large 300-500 ms; ease-out in, ease-in out.
 - Shadows soft and low; in dark mode use lighter surfaces for elevation.
+- Icons: one set, one weight, usual places (search, close, copy, menu, chevrons); never emoji. Anything copyable gets a copy button that confirms "Copied".
+- Loading: nothing under 100 ms, busy control for short waits, skeleton when the shape is known, progress when the length is known; always design empty, error and timeout states too.
+- Fonts: one clean family (two max), variable, `font-display: swap`, tabular numbers in data.
 - Forms: visible labels, one column, inline validation after blur, helpful errors, correct `autocomplete` and `inputmode`.
 
 ## 9. Anti-slop (do not ship)
@@ -630,6 +637,201 @@ Use native HTML first. Every component below lists what it must do, not a brand 
 
 ---
 
+<!-- Part: cards-and-loading (references/cards-and-loading.md) -->
+
+# Cards, and loading states
+
+## 1. Cards
+
+A card is **everything about one thing, grouped together**, that still makes sense on another page. A box alone does not make something a card, and a box can make a messy layout look organized without fixing it.
+
+Rules:
+1. **Fix the layout first.** If a card needs its box to hold together, the layout is wrong. Many strong cards have no box at all (a thumbnail with its own edge plus well-packed text).
+2. **Isolation test.** Paste the chunk on another page. If it still makes sense, it is a card. A menu or a popover is not.
+3. **Strongest card for the most interactive element.** The form or primary tool gets the lighter shade and shadow; supporting info gets a thin border or none.
+4. **Pick radius and padding together.** Padding at least as large as the radius, or content pokes out of corners. Bigger cards do not need bigger corners; radius is a brand choice (sharper = serious, rounder = friendly).
+5. **Nested radius**: inner radius = outer radius - padding when the gap is small; when padding exceeds the radius the formula goes negative, so use `max()`:
+```css
+.card { --r: 16px; --pad: 12px; border-radius: var(--r); padding: var(--pad); }
+.card .inner { border-radius: max(4px, calc(var(--r) - var(--pad))); }
+```
+   For larger gaps, pick 8 or 12 by eye. Optional: `corner-shape: squircle` where supported for smoother Apple-style corners.
+6. **Optically equal padding.** Line-height adds invisible space above and below text, so the top looks larger. Trim it: `text-box: trim-both cap alphabetic;` (progressive enhancement).
+7. **Answer the worry beside the button.** Right before a click users ask "will I be charged now? hidden fees?" Put one line under the button: "Cancel anytime", "No card needed", "Free for 14 days".
+8. **Sticky action for long pages**: a booking, checkout or sign-up card follows the scroll (`position: sticky; top: var(--space-4)`).
+9. **Minimal cards for browse lists.** For each field ask: would users still click without it? Delete the ones that say no. Detail belongs on the next page.
+10. **Always a placeholder** for a missing or loading image (fixed `aspect-ratio`), and tell the truth for missing data ("New", not "0 reviews").
+11. **Icons on media** need a dark fill with white edge (or reverse) or a circle behind them so they work on the brightest and darkest images.
+12. **Whole card clickable, nested controls allowed**: one stretched link (`a::after { inset: 0 }`) and secondary buttons positioned above it with `position: relative; z-index: 1`. Never put a button inside a link.
+13. **Grid gaps**: space between cards about double the space inside a card's groups, so groups read as groups.
+14. **Dashboard stat cards**: emphasize the one number users care about, add context (delta, period), neat column alignment for numbers, a thin progress line, subtle depth.
+15. **Pricing cards**: filled button plus colored border plus lighter surface marks the recommended plan; align buttons and feature lists across cards with `subgrid` (`grid-row: span N; grid-template-rows: subgrid`) or `margin-top: auto` when the button is last.
+16. **Hierarchy through size**: when all cards are equal, nothing leads. Make one bigger ("read me first"); let large cards change layout with `container-type: inline-size` and container queries.
+17. **Cards vs rows**: *picking with your eyes* (photos, covers, products) -> cards. *Comparing numbers or reading names* (flights, invoices, search results, tables) -> rows. Many products use both (grid to browse, rows to search). Ask what the user is doing right now.
+
+## 2. Loading states: pick the right loader
+
+Perceived speed is part of UX. Show the right amount of feedback for how long the wait is and how much you know.
+
+| Wait | Show | Notes |
+|---|---|---|
+| under 100 ms | nothing | instant feels instant; flashing a loader makes it feel slower |
+| 100-300 ms | pressed/busy state on the control only | no page-level loader |
+| 300 ms-3 s | **spinner** inline (button, small region) or **skeleton** for content | delay showing by about 150 ms, then keep visible at least 400 ms to avoid flicker |
+| 1-10 s, content shape known | **skeleton** matching the real layout | lists, cards, tables, profiles, feeds, dashboards |
+| known length or steps | **determinate progress** bar with % or "step 2 of 4" | uploads, exports, imports, wizards |
+| over 10 s | progress with estimate, **cancel**, and "we will notify you" or continue in background | jobs, reports, AI generations |
+| AI/streaming | stream tokens, or a generation shimmer with status text | show what is happening ("Reading file...", "Drafting...") |
+| route/page change | thin **top progress bar** | keep old page visible until the next is ready, then transition |
+| images/video | fixed `aspect-ratio` placeholder (solid color or blur-up) | no layout shift; lazy-load below the fold |
+| infinite list | skeleton rows at the bottom, plus a "Load more" fallback | never block the footer |
+| refresh | pull-to-refresh spinner on mobile; keep stale data visible while revalidating | stale-while-revalidate |
+| offline/slow | queue and show sync state ("Saving... / Saved / Offline, will sync") | never silently drop work |
+
+### Skeleton rules
+- Same shape, size and position as the real content so nothing shifts when data arrives (reserve height).
+- Subtle low-contrast shimmer or pulse; one direction (left to right), 1.2-1.6 s; **static** under `prefers-reduced-motion`.
+- Only for content with a known layout; do not skeleton the unknown or very fast content.
+- Mark the region `aria-busy="true"` and give one visible or screen-reader "Loading" status; swap with a short fade, not a jump.
+- Show real chrome immediately (nav, titles, filters, buttons); only the data area is skeleton.
+- Time-limit: after about 10 s show a retry or error state instead of an endless skeleton.
+
+### Spinner rules
+- Small, centered in its container, inline in buttons (keep the button width fixed; `aria-busy="true"` and disable repeat clicks), 16-20 px inline, 32-48 px for a region.
+- Use for short, indeterminate waits; never a full-page spinner for content you could skeletonize.
+- `role="status"` with a text alternative ("Loading invoices"); do not rely on the animation alone.
+
+### Progress rules
+- Determinate when you know it; indeterminate only when you do not. Never fake progress that jumps to 99% and stalls.
+- Show what is happening and what comes next; allow cancel for long tasks; confirm completion with a clear success state and next step.
+
+### Optimistic UI
+For reversible, likely-to-succeed actions (like, check off, rename, reorder) update immediately, send in the background, and roll back with a clear message and a retry if it fails.
+
+### States around loading
+Loading -> **loaded**, **empty** (explain and give the next action), **partial**, **error** (what happened, why, retry, input preserved), **timeout**, **offline**, **stale**. Design all of them with the loader.
+
+### Brand and motion
+Loaders are part of the brand's body language (see `motion.md`): same easing and duration tokens, one loader style per product, no gimmicks, always under reduced motion a calm static alternative.
+
+### Quick CSS (see `assets/components.css`)
+`.spinner`, `.dots`, `.skeleton` (+ `.skeleton-text`, `.skeleton-avatar`, `.skeleton-block`), `.progress` (determinate and indeterminate), `.progress-top`, `[aria-busy="true"]` on buttons and regions, and `.shimmer-text` for AI "thinking" status.
+
+
+---
+
+<!-- Part: icons-and-type (references/icons-and-type.md) -->
+
+# Icons, symbols and type
+
+Icons are symbolic communication: a shared visual cue that expresses an action or meaning faster than words. Type carries tone before anyone reads a word. Both must be consistent, clean and accessible.
+
+## 1. Icon system
+
+**Default set: Material Symbols** (Google Fonts, free, open, one family with weight/fill/grade/optical-size axes). Any single consistent set is fine if the project already has one (obey the project). Never mix sets, stroke weights or fills; never use emoji as icons.
+
+Loading options (pick one, in this order of preference):
+1. **Inline SVG** of only the icons used (best performance, no font dependency; copy path data from the set).
+2. **Self-hosted subset** variable font with only needed glyphs (`icon_names=` subsetting on Google Fonts, or a local subset).
+3. **Stylesheet link** (fast to start, heavier): `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0` with `font-display: block` risk handled by hiding until loaded.
+
+Use rules:
+- One style (Outlined, Rounded or Sharp) and one weight for the whole product; filled icons only for the active/selected state.
+- Size matches the text line: 20px beside 14-16px text, 24px standalone, 16-18px inside dense tables. Optically align to the text baseline (`vertical-align: -0.125em` or flex centering).
+- Color inherits text (`currentColor`); semantic color only for status, always with text.
+- Decorative icon next to text: `aria-hidden="true"`. Icon-only control: accessible name (`aria-label`) plus tooltip, and a target of at least 44px (24px minimum).
+- Icon + label together when meaning is not universal. Icon-only only for the universal set below.
+- Never rely on an icon alone for destructive or financial actions.
+
+### Where the usual icons go (use these conventions)
+
+| Place | Icon (Material Symbols name) | Notes |
+|---|---|---|
+| Search field, leading | `search` | clear button `close` trailing when filled |
+| Code/command/snippet block, top-right | `content_copy` -> `check` on success | auto-add (section 3) |
+| Copyable value (API key, URL, ID) | `content_copy` | trailing inside the field |
+| Password field, trailing toggle | `visibility` / `visibility_off` | label changes with state |
+| Navigation menu (mobile) | `menu` | bottom/thumb zone when primary |
+| Close / dismiss (dialog, toast, chip) | `close` | top-right, named "Close" |
+| Back | `arrow_back` | top-left; chevron on iOS-style |
+| Forward / next / "learn more" | `arrow_forward` | trailing the label |
+| Dropdown / expand | `expand_more` / `expand_less` | rotates, with `aria-expanded` |
+| Overflow menu | `more_horiz` (row) / `more_vert` (card) | named "More actions" |
+| Add / create | `add` | label "New ..." beside it |
+| Edit | `edit` | |
+| Delete | `delete` | danger color, confirm or undo |
+| Download / upload / share | `download` / `upload` / `share` | |
+| External link | `open_in_new` | trailing, with "opens in new tab" in the name |
+| Settings | `settings` | |
+| Profile / account | `account_circle` / `person` | |
+| Notifications | `notifications` | unread dot, not number only |
+| Help | `help` | tooltip + link to docs |
+| Info / success / warning / error | `info` / `check_circle` / `warning` / `error` | banners, toasts, field errors |
+| Filter / sort | `filter_list` / `sort` | |
+| Home / dashboard | `home` / `dashboard` | nav |
+| Calendar / time | `calendar_today` / `schedule` | date pickers |
+| Loading | spinner element, not an icon glyph | `aria-busy` |
+| Theme toggle | `light_mode` / `dark_mode` | |
+| Language | `language` | switcher |
+| Mail / phone / location | `mail` / `call` / `location_on` | contact blocks |
+| Star / favorite | `star` / `favorite` | filled when on |
+| Drag handle | `drag_indicator` | with keyboard alternative |
+| Copied feedback | `check` for 1.5-2 s, announce "Copied" | polite live region |
+
+Place leading icons in inputs and list rows, trailing icons for actions and chevrons. Keep a consistent icon column so labels align.
+
+## 2. Symbolic meaning (use the shared language)
+
+- A symbol works when the audience already knows it (magnifier = search, arrow = continue, play triangle = media). Prefer the obvious; invent only for a brand mark.
+- Shape psychology also applies to UI: circles friendly and inclusive, squares and rectangles stable and trustworthy, triangles directional and energetic, hexagons connected and technical, organic curves natural and calm, angular shapes sharp and strong. Rounded corners soften and make a product feel approachable; sharp corners feel formal. Match shape language to the brand's emotion and keep corner radius consistent.
+- Symbols and gestures change meaning across cultures (thumbs-up, owls, check and cross); check the audience.
+
+## 3. Copy buttons and other automatic helpers
+
+Anything the user is meant to copy gets a one-click copy control automatically:
+- Code blocks, terminal commands, install lines, API keys, URLs, IDs, webhook secrets, invite links, share links, error codes for support.
+- Button top-right inside the block, always visible on touch, visible on hover/focus on desktop, 32-44px target.
+- On success: swap the icon to `check`, change the label to "Copied" for about 1.5 seconds, announce through a polite live region, and fall back to selecting the text if the clipboard API fails.
+- Multi-line command blocks copy without prompt characters (`$`) and without line numbers.
+- Include `assets/enhance.js` (progressive enhancement, no dependencies): it adds the button to every `pre` block and every `[data-copy]` element automatically.
+- Related automatic helpers: "show/hide" on secrets, "regenerate" with confirmation, `autocomplete` and `inputmode` on fields, paste-friendly OTP inputs, a clear (`close`) button on search, a character counter near limits, and a "Back to top" only on very long pages.
+
+## 4. Fonts: good, clean, readable
+
+Rules:
+- **One family is usually enough; two at most** (e.g. clean sans for UI, plus a serif or mono for a distinct job). Build hierarchy with size, weight and color, not more families.
+- Prefer **variable fonts** (one file, many weights), `font-display: swap`, subset to the scripts you serve, preload the one or two critical files, and set a metric-matched fallback to avoid layout shift.
+- Body 16px minimum, line-height 1.5 (Indic and other tall scripts 1.6-1.8), line length 60-80 characters, no negative letter-spacing on small text or connected scripts, slight negative (-1% to -3%) only on large Latin headings.
+- Numbers in tables, prices and metrics: `font-variant-numeric: tabular-nums`.
+- Sentence case beats ALL CAPS for readability; use caps with +4-8% tracking only for tiny labels.
+- Avoid thin weights (<300) and decorative display fonts for body; avoid more than 3 weights in use.
+
+Clean, well-supported choices (open licenses; verify license for your use):
+
+| Role | Good options | Feel |
+|---|---|---|
+| UI sans, neutral | Inter, Geist, Source Sans 3, IBM Plex Sans, Noto Sans | clean, product, readable |
+| UI sans, friendlier | DM Sans, Plus Jakarta Sans, Manrope, Nunito Sans, Figtree | warm, modern |
+| Geometric / futuristic | Outfit, Sora, Space Grotesk, Lexend | tech, bold |
+| Serif for personality | Source Serif 4, Newsreader, Fraunces, Lora, Merriweather | editorial, trust, premium |
+| Monospace for code | JetBrains Mono, IBM Plex Mono, Geist Mono, Fira Code | commands, IDs, keys |
+| Indic scripts | Noto Sans Devanagari / Bengali / Tamil / Telugu etc., Hind, Mukta | pair with a Latin sans of similar x-height |
+| Arabic / Hebrew | Noto Sans Arabic, IBM Plex Sans Arabic, Heebo | RTL tested |
+| CJK | Noto Sans CJK, system CJK fonts | do not ship full CJK web fonts to slow networks |
+
+System stack fallback (zero download, fast and clean):
+```css
+font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+```
+
+Choose type from the brand's emotion (symbolic meaning): a modern clean sans for technology and speed, a serif for heritage and trust, a rounded sans for friendly consumer products, a mono accent for developer tools. A playful face on a serious product, or the reverse, sends the wrong message.
+
+Define roles once as tokens: `--font-ui`, `--font-display`, `--font-mono`, and a type scale (`--text-xs` to `--text-4xl`).
+
+
+---
+
 <!-- Part: identity-and-anti-slop (references/identity-and-anti-slop.md) -->
 
 # Identity, point of view, and escaping "AI slop"
@@ -793,6 +995,50 @@ Design principles decide what the eye should do; composition decides where thing
 | Dark mode | same hues, adjusted lightness; lighter surfaces for elevation; lower border contrast |
 | Charts | colorblind-safe categorical set, up to about 6 series; color encodes meaning |
 | Imagery | color-graded to the palette; text area calm or scrimmed |
+
+## 5. Movement and flow (guide the eye in levels)
+
+1. **Direct guidance**: arrows, gaze, lines, a bridge element pointing to the CTA. Obvious and fine for simple pieces.
+2. **Hierarchy flow**: larger and bolder first, then medium, then small; size and contrast create an invisible path with no arrows.
+3. **Layered flows**: a main route plus small side loops (extra detail) that return to the main path; more time on the page, but keep secondary paths weaker than the primary.
+4. **Implied motion**: repetition, progressive scaling, blur, tapered patterns and diagonals make still layouts feel alive.
+5. **Flow disruption**: one deliberate interruption (a rotated block, an off-grid element) forces re-engagement; intentional, never random.
+6. **Temporal flow (rhythm)**: sequence impact, linger, release: a fast hero, slower detail, then empty space. Plan how long the eye lingers per section on pages too.
+
+Where the eye ends is where the action goes: the CTA sits at the natural end of the scan path (often bottom-right of a block in left-to-right cultures).
+
+## 6. Grids
+
+- A grid decides hierarchy: span more columns for what matters. Align most things to it, then break it with one deliberate element for contrast.
+- Types: column (web default, 4/8/12), modular (product cards, dashboards; vary module size to promote featured items), baseline (type aligned to a rhythm unit, e.g. 4 or 8 px), manuscript (single column for reading), hierarchical, asymmetric (hero takes more space), square (galleries), compound (columns plus modules), rule of thirds for placement.
+- Sub-divide for detail (a 12-col grid that supports 2, 3, 4, 6 splits). Grids create white space on purpose: decide which cells stay empty.
+- Keep line length 60-80 characters through column width, not by accident.
+- Golden ratio (about 1:1.618) is a starting proportion, not a law.
+
+## 7. Leverage point, rhythm, friction, transferability
+
+- **Leverage point**: the one thing that must be seen first. Make it dominant with scale, contrast, position and isolation; push everything that competes with it back.
+- **Internal rhythm**: consistent margins, gutters and alignment build trust; one well-placed disruption re-engages attention. Fast rhythm for skimmable content, slower for dense content.
+- **Friction and flow**: tight spacing, overlap or odd cuts can add energy in small doses ("seasoning"); keep flow zones clear so reading never breaks. Bad friction hides the message.
+- **Transferability**: the design must hold when shrunk, on light and dark backgrounds, and across mobile, print and motion. Test at thumbnail size.
+
+## 8. Pattern, texture and sensory cues
+
+- Pattern is repeated elements creating a consistent theme; it should enhance the design, not become it. Overuse feels clunky and hides the message. Use it for unity (shared texture across type and illustration), not decoration.
+- Texture communicates quality and character (wood = natural and warm, linen or emboss = premium, grain = human and crafted). Repeat one or two sensory cues (grain, gradient, light direction, rhythm) across the product as a recognition loop.
+- Nostalgia: pair familiar period cues (color tone, texture, type) with modern rhythm.
+- Emotional clarity: one emotion per design (calm, defiance, joy, power); anchor color, shape, type and space to it; a stranger should feel it in under a second. Sitting in the middle is forgettable.
+
+## 9. Psychology techniques for layouts (use ethically)
+
+- Cleaner, simpler layouts first (Gestalt: proximity, similarity, continuity, figure-ground); remove clutter before adding technique.
+- Emphasis: make one phrase bold or accented; use urgency or "do not miss" language only when true and never to deceive.
+- Reserve one accent color for the key element (the "red dot" principle); too many urgent elements cancel each other. Notification dots work through color salience and variable reward; use sparingly and never to manufacture compulsion.
+- Show the desire first, then the offer (bait then information) when the scan path is top to bottom.
+- Hand-drawn and illustrated elements signal authenticity and warmth; use them where "handmade" is the promise.
+- Type that speaks the audience's language: modern clean sans for fast, trendy audiences; serif for heritage; avoid playful faces on serious or fast niches.
+- Color theory works at the level of the majority, not everyone: warm yellow and orange read as happy; complementary contrast makes the product stand out; bright high-contrast palettes lift click-through in feeds. Test with real audiences (A/B) rather than assuming.
+- Hidden or subliminal tricks are fine only when harmless and clever (a hidden shape that rewards a second look); never manipulate below awareness against the user's interest.
 
 
 ---
@@ -1234,6 +1480,17 @@ Calm and functional: chart draw-in once, hover highlights (dim others), number t
 - **Layering and opacity**: reduce background image opacity as text appears; stepped borders and asymmetric layouts add delight; unusual layouts are possible on mobile when the grid is respected.
 - **Test**: real devices, 320-430 px widths, landscape, large text, slow network.
 
+## 9. Animation vocabulary and defaults (tell the agent precisely)
+
+Agents do not know what you mean by "make it nice". Use exact words, then encode them as tokens:
+- **Pop** (scale 0.95 -> 1 with fade, ease-out), **stagger** (30-60 ms between siblings, capped ~300 ms), **orchestrate/choreograph** (one element after another with a clear lead), **reveal**, **swap** (text or number cross-fades), **number tween**, **shared-element resize**, **skeleton-to-content fade**, **generation shimmer**.
+- **Entry slower than exit.** Enter about 200-250 ms ease-out; exit about 100-150 ms ease-in. Keep every UI animation under 300 ms.
+- Menus, tooltips and popovers: the first open may have a small delay; **subsequent opens while moving between triggers are instant** (no re-hover wait).
+- Modals open fast, close fast; when content inside a modal changes size, **animate the container size** instead of jumping.
+- Cards resize, badges and counters "pop in", notification badges scale in, text states swap with a short cross-fade, panels reveal with transform plus opacity.
+- Use custom Bezier curves as tokens (`--ease-out`, `--ease-in`, `--ease-spring`); never browser-default `ease` everywhere.
+- Taste: commit to one design paradigm (bold, calm, editorial...) and let motion, color and type follow it; gradients are fine when tasteful and consistent with the palette.
+
 
 ---
 
@@ -1475,6 +1732,18 @@ Agents should verify what they build the way a careful user and a QA engineer wo
 python3 scripts/audit.py <path>
 ```
 Fix all errors and warnings. Covers semantics, labels, alt, viewport, focus-outline removal, `px` fonts, reduced-motion, fixed heights, plus slop tells (gradient text, default indigo, emoji icons, lorem ipsum).
+
+## Browser strategy (use the agent's own browser first)
+
+Many agents ship their own browser control (a built-in browser pane, a browser extension, a Playwright or DevTools tool, computer use). **Prefer those. Fall back to our own tooling only when none exists.**
+
+1. **Agent's own browser available**: open the page there, resize to 320, 375, 768 and 1280 wide, take screenshots, read the console and failed requests, tab through the page by keyboard, set `prefers-reduced-motion` and dark scheme if the tool allows, and click through your flow. For numeric checks, run our in-page script in that browser:
+   `python3 scripts/uxtest.py --print-js` prints a JavaScript function (overflow, tap targets, contrast, tiny text, image dimensions, first-view buttons). Evaluate it with the browser's JS tool and read the JSON.
+   `python3 scripts/uxtest.py --checklist` prints the manual steps.
+2. **No browser tool, but a shell and Playwright**: run `python3 scripts/uxtest.py <url-or-file>` (headless Chromium, no tool needed).
+3. **Neither**: run `scripts/audit.py` and read the code at each breakpoint; say plainly that rendering was not tested.
+
+Always say which path you used in the report.
 
 ## Level 1: Rendered audit (needs a browser)
 
@@ -1761,6 +2030,13 @@ Durations: 150 / 250 / 400 ms | Easing: <named> | Signature: <1-2 repeated patte
 Do: ...   Don't: ...
 ```
 
+## Break test and variants
+
+- **Break test**: after building, try to break the UI: very long text, many items, empty and one item, tiny screens (320), large text, missing images, slow network. Then fix with truncation (`text-overflow: ellipsis`, `line-clamp`), restricted heights with scroll, wrapping, minimum widths and placeholders.
+- **Variants**: when a screen matters, produce 3-4 genuinely different variants (layout, density, emphasis) before choosing; state the trade-off of each in one line.
+- **Better layout pass**: look specifically for spacing inconsistency, misalignment and uneven gaps; fix with tokens.
+- **Learn from past sessions**: reread earlier design decisions in the project (DESIGN.md, past components) and keep new work consistent; suggest missing animations and states.
+
 
 ---
 
@@ -1797,6 +2073,7 @@ Do: ...   Don't: ...
   /* Type: fluid, rem-based */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   --text-sm:  0.875rem;
   --text-base: 1rem;
   --text-lg:  1.125rem;
@@ -1880,5 +2157,66 @@ input:user-invalid, textarea:user-invalid { border-color: var(--danger); }
 @media (forced-colors: active) {
   button, input, select, textarea { border: 1px solid ButtonText; }
 }
+
+```
+
+<!-- Asset: assets/enhance.js -->
+
+```js
+/* Progressive enhancement: adds accessible copy buttons to code blocks and [data-copy] elements.
+   No dependencies. Include with a script tag (defer) pointing at this file
+   Styles live in components.css (.copy-btn, .code-block). */
+(function () {
+  "use strict";
+  var ICON_COPY = '<svg viewBox="0 -960 960 960" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"/></svg>';
+  var ICON_CHECK = '<svg viewBox="0 -960 960 960" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>';
+  var live = document.createElement("div");
+  live.setAttribute("role", "status"); live.setAttribute("aria-live", "polite");
+  live.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap";
+
+  function textOf(el) {
+    var t = el.getAttribute("data-copy-text");
+    if (t == null) t = (el.querySelector("code") || el).textContent;
+    t = t.replace(/\n$/, "");
+    if (el.hasAttribute("data-strip-prompt") || /^\s*\$ /m.test(t) && el.hasAttribute("data-shell")) t = t.replace(/^\s*[$#] /gm, "");
+    return t;
+  }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (res, rej) {
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? res() : rej(); } catch (e) { rej(e); } document.body.removeChild(ta);
+    });
+  }
+  function makeButton(getText, label) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "copy-btn"; b.setAttribute("aria-label", label || "Copy to clipboard");
+    b.innerHTML = ICON_COPY + '<span class="copy-btn__label">Copy</span>';
+    b.addEventListener("click", function () {
+      copy(getText()).then(function () {
+        b.innerHTML = ICON_CHECK + '<span class="copy-btn__label">Copied</span>'; b.setAttribute("data-state", "copied");
+        live.textContent = "Copied to clipboard";
+      }, function () { live.textContent = "Copy failed. Select the text and copy manually."; });
+      setTimeout(function () { b.innerHTML = ICON_COPY + '<span class="copy-btn__label">Copy</span>'; b.removeAttribute("data-state"); }, 1800);
+    });
+    return b;
+  }
+  function init() {
+    document.body.appendChild(live);
+    document.querySelectorAll("pre").forEach(function (pre) {
+      if (pre.closest(".code-block") || pre.hasAttribute("data-no-copy")) return;
+      var wrap = document.createElement("div"); wrap.className = "code-block";
+      pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+      wrap.appendChild(makeButton(function () { return textOf(pre); }, "Copy code"));
+    });
+    document.querySelectorAll("[data-copy]").forEach(function (el) {
+      if (el.querySelector(".copy-btn") || el.matches("pre")) return;
+      el.classList.add("copyable");
+      el.appendChild(makeButton(function () { return textOf(el); }, "Copy " + (el.getAttribute("data-copy") || "value")));
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
 
 ```

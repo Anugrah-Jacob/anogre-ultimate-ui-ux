@@ -28,6 +28,7 @@
   /* Type: fluid, rem-based */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   --text-sm:  0.875rem;
   --text-base: 1rem;
   --text-lg:  1.125rem;

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ledgerly dashboard: SaaS demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Urbanist:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/components.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  .app { display: grid; min-block-size: 100dvh; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 56rem) { .app { grid-template-columns: 15rem minmax(0, 1fr); } }
+  .side { background: var(--surface); border-inline-end: 1px solid var(--border); padding: var(--space-4); display: none; align-content: start; gap: var(--space-2); }
+  @media (min-width: 56rem) { .side { display: grid; position: sticky; inset-block-start: 0; block-size: 100dvh; } }
+  .side a { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); min-block-size: 2.75rem; border-radius: var(--radius-md); color: var(--text); text-decoration: none; }
+  .side a.brand { display: inline-flex; gap: 0; }
+  .side a:hover, .side a:focus-visible { background: var(--surface-2); }
+  .side a[aria-current="page"] { background: color-mix(in oklab, var(--brand) 12%, var(--bg)); color: light-dark(#0f47b8, var(--brand)); font-weight: 600; }
+  .topbar { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); border-block-end: 1px solid var(--border); flex-wrap: wrap; }
+  .topbar .search { position: relative; flex: 1 1 14rem; max-inline-size: 28rem; }
+  .topbar .search .icon { position: absolute; inset-inline-start: .75rem; inset-block-start: 50%; translate: 0 -50%; color: var(--text-muted); }
+  .topbar .search input { inline-size: 100%; padding-inline-start: 2.5rem; }
+  main.content { padding: var(--space-6) var(--space-4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-content: start; min-inline-size: 0; }
+  .stats .card { min-block-size: 9.75rem; align-content: start; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--space-4); }
+  .stat .label { color: var(--text-muted); font-size: var(--text-sm); margin: 0; }
+  .stat .value { font-size: var(--text-3xl); font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .stat .delta { font-size: var(--text-sm); margin: 0; }
+  .stat .delta[data-up] { color: var(--success); }
+  .page-head { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; }
+  .page-head h1 { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg); }
+  .table-wrap table.data { min-inline-size: 36rem; margin: 0; }
+  .row-actions { display: flex; gap: var(--space-2); justify-content: flex-end; }
+  dialog { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); inline-size: min(30rem, calc(100vw - 2rem)); background: var(--bg); color: var(--text); }
+  dialog::backdrop { background: rgb(0 0 0 / .45); }
+  dialog form { display: grid; gap: var(--space-4); }
+  dialog menu { display: flex; justify-content: flex-end; gap: var(--space-3); margin: 0; padding: 0; }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="Primary">
+    <a class="brand" href="index.html" style="margin-block-end:var(--space-3);padding-inline:var(--space-3)">Ledger<span>ly</span></a>
+    <a href="#" aria-current="page" data-icon="home">Overview</a>
+    <a href="#" data-icon="doc">Invoices</a>
+    <a href="#" data-icon="users">Clients</a>
+    <a href="#" data-icon="chart">Reports</a>
+    <a href="#" data-icon="sliders">Settings</a>
+  </nav>
+  <div>
+    <header class="topbar">
+      <div class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="q" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0)">Search invoices</label><input id="q" type="search" placeholder="Search invoices and clients" autocomplete="off"></div>
+      <button class="icon-btn" type="button" aria-label="Notifications"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </header>
+    <main class="content" id="main">
+      <div class="page-head">
+        <h1>Overview</h1>
+        <div class="toolbar"><button class="btn" data-variant="secondary" type="button" data-reload="dash"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Replay loading</button><button class="btn" type="button" id="new-btn"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> New invoice</button></div>
+      </div>
+
+      <section id="dash" data-loader aria-busy="true" aria-label="Key numbers" style="padding:0">
+        <div class="stats when-loading" aria-hidden="true">
+          <div class="card"><div class="skeleton skeleton-text" style="inline-size:40%"></div><div class="skeleton" style="block-size:2.2rem;inline-size:60%"></div><div class="skeleton skeleton-text" style="inline-size:50%"></div></div>
+          <div class="card"><div class="skeleton skeleton-text" style="inline-size:40%"></div><div class="skeleton" style="block-size:2.2rem;inline-size:60%"></div><div class="skeleton skeleton-text" style="inline-size:50%"></div></div>
+          <div class="card"><div class="skeleton skeleton-text" style="inline-size:40%"></div><div class="skeleton" style="block-size:2.2rem;inline-size:60%"></div><div class="skeleton skeleton-text" style="inline-size:50%"></div></div>
+        </div>
+        <div class="stats when-loaded">
+          <article class="card stat" data-strength="strong"><p class="label">Outstanding</p><p class="value">$12,480</p><p class="delta">7 invoices, 2 overdue</p><progress class="progress" max="100" value="38" aria-label="Share overdue">38%</progress></article>
+          <article class="card stat"><p class="label">Paid this month</p><p class="value">$8,920</p><p class="delta" data-up>+14% vs last month</p></article>
+          <article class="card stat"><p class="label">Average days to pay</p><p class="value">11</p><p class="delta" data-up>3 days faster</p></article>
+        </div>
+        <p class="status-line" role="status"></p>
+      </section>
+
+      <section style="padding:0" aria-labelledby="inv-h">
+        <div class="page-head" style="margin-block-end:var(--space-3)">
+          <h2 id="inv-h" style="margin:0;font-size:var(--text-xl)">Invoices</h2>
+          <div class="segmented" role="group" aria-label="Filter">
+            <label><input type="radio" name="f" value="all" checked> All</label>
+            <label><input type="radio" name="f" value="overdue"> Overdue</label>
+            <label><input type="radio" name="f" value="paid"> Paid</label>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data" id="tbl">
+            <caption class="sr" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0)">Invoices</caption>
+            <thead><tr><th scope="col">Client</th><th scope="col">Status</th><th scope="col" class="num">Amount</th><th scope="col"><span class="sr" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0)">Actions</span></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="empty" id="empty" hidden><h3>No invoices match this filter</h3><p>Try another filter, or create a new invoice.</p><button class="btn" data-variant="secondary" type="button" id="clear">Show all invoices</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <form method="dialog" id="inv-form" novalidate>
+    <h2 id="dlg-h" style="margin:0">New invoice</h2>
+    <div class="field"><label for="cl">Client</label><input id="cl" required autocomplete="organization"><p class="hint">Who is this invoice for?</p><p class="error" id="cl-e">Add a client name so you can find this invoice later.</p></div>
+    <div class="field"><label for="am">Amount (USD)</label><input id="am" required inputmode="decimal" autocomplete="off"><p class="error" id="am-e">Enter an amount like 450 or 450.50.</p></div>
+    <menu><button class="btn" data-variant="secondary" type="button" id="cancel">Cancel</button><button class="btn" type="submit">Create invoice</button></menu>
+  </form>
+</dialog>
+<div class="toast-region" role="status" aria-live="polite" id="toasts"></div>
+
+<script src="demo.js"></script>
+<script>
+(function () {
+  var data = [
+    { id: 1, c: "Northwind Studio", s: "overdue", a: 1800 },
+    { id: 2, c: "Asha Mehta", s: "paid", a: 450 },
+    { id: 3, c: "Bright Orchard", s: "sent", a: 2250 },
+    { id: 4, c: "Ravi Kumar", s: "overdue", a: 640 },
+    { id: 5, c: "Lumen Labs", s: "paid", a: 3100 }
+  ];
+  var tone = { overdue: "danger", paid: "success", sent: "warning" };
+  var tb = document.getElementById("rows"), empty = document.getElementById("empty"), filter = "all", nextId = 6;
+  function fmt(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function render() {
+    var list = data.filter(function (r) { return filter === "all" || r.s === filter; });
+    tb.innerHTML = list.map(function (r) {
+      return '<tr><td>' + esc(r.c) + '</td><td><span class="badge" data-tone="' + tone[r.s] + '">' + r.s[0].toUpperCase() + r.s.slice(1) + '</span></td><td class="num">' + fmt(r.a) + '</td><td><div class="row-actions">' +
+        (r.s === "paid" ? '' : '<button class="btn" data-size="sm" data-variant="secondary" type="button" data-paid="' + r.id + '">Mark paid</button>') +
+        '<button class="btn" data-size="sm" data-variant="ghost" type="button" data-del="' + r.id + '" aria-label="Delete invoice for ' + esc(r.c) + '">Delete</button></div></td></tr>';
+    }).join("");
+    empty.hidden = list.length > 0;
+  }
+  function toast(msg, undo) {
+    var t = document.createElement("div"); t.className = "toast"; t.textContent = msg + " ";
+    if (undo) { var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.dataset.variant = "ghost"; b.dataset.size = "sm"; b.style.color = "inherit"; b.style.textDecoration = "underline"; b.textContent = "Undo"; b.onclick = function () { undo(); t.remove(); }; t.appendChild(b); }
+    document.getElementById("toasts").appendChild(t); setTimeout(function () { t.remove(); }, 6000);
+  }
+  tb.addEventListener("click", function (e) {
+    var p = e.target.closest("[data-paid]"), d = e.target.closest("[data-del]");
+    if (p) { var r = data.find(function (x) { return x.id == p.dataset.paid; }), old = r.s; r.s = "paid"; render(); toast("Marked as paid.", function () { r.s = old; render(); }); }
+    if (d) { var i = data.findIndex(function (x) { return x.id == d.dataset.del; }), item = data.splice(i, 1)[0]; render(); toast("Invoice deleted.", function () { data.splice(i, 0, item); render(); }); }
+  });
+  document.querySelectorAll('input[name="f"]').forEach(function (r) { r.addEventListener("change", function () { filter = r.value; render(); }); });
+  document.getElementById("clear").onclick = function () { filter = "all"; document.querySelector('input[name="f"][value="all"]').checked = true; render(); };
+  var dlg = document.getElementById("dlg"), form = document.getElementById("inv-form");
+  document.getElementById("new-btn").onclick = function () { dlg.showModal(); document.getElementById("cl").focus(); };
+  document.getElementById("cancel").onclick = function () { dlg.close(); };
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var cl = document.getElementById("cl"), am = document.getElementById("am"), amt = parseFloat(am.value.replace(/,/g, ""));
+    var okC = cl.value.trim().length > 0, okA = !isNaN(amt) && amt > 0;
+    cl.closest(".field").dataset.invalid = String(!okC); am.closest(".field").dataset.invalid = String(!okA);
+    cl.setAttribute("aria-invalid", String(!okC)); am.setAttribute("aria-invalid", String(!okA));
+    if (!okC) { cl.focus(); return; } if (!okA) { am.focus(); return; }
+    data.unshift({ id: nextId++, c: cl.value.trim(), s: "sent", a: amt }); render(); dlg.close(); form.reset(); toast("Invoice created.");
+  });
+  render();
+})();
+</script>
+</body>
+</html>

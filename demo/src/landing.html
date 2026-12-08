@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ledgerly: invoicing for freelancers, landing demo</title>
+<meta name="description" content="Fictional product landing page built with the Anogre skill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Urbanist:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/components.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); align-items: center; }
+  @media (min-width: 56rem) { .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); } }
+  .mock .line { flex-wrap: wrap; }
+  .mock { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); padding: var(--space-4); display: grid; gap: var(--space-3); }
+  .mock .line { display: flex; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-2); border-block-end: 1px solid var(--border); }
+  .mock .line:last-child { border: 0; }
+  .proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-6); }
+  .proof strong { display: block; font-size: var(--text-3xl); font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+  .quote { font-family: var(--font-display); font-size: var(--text-xl); max-inline-size: 40ch; margin: 0; }
+  details.accordion { max-inline-size: 48rem; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="landing.html">Ledger<span>ly</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="#how">How it works</a><a class="hide-sm" href="#pricing">Pricing</a><a class="hide-sm" href="#faq">FAQ</a>
+      <a class="btn" href="#pricing">Start free</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Invoicing for freelancers</span>
+      <h1>Get paid in days, <span class="hl">not weeks.</span></h1>
+      <p class="lede">Send a clear invoice in under a minute. Ledgerly reminds clients politely, and you see who has paid at a glance.</p>
+      <div class="hero-cta"><a class="btn" href="#pricing">Start free</a><a class="btn" data-variant="secondary" href="saas.html">See the dashboard</a></div>
+      <p class="muted" style="margin:0;font-size:var(--text-sm)">No card needed. Cancel anytime.</p>
+    </div>
+    <div class="mock" aria-label="Example invoice list">
+      <div class="line"><strong>Northwind Studio</strong><span class="badge" data-tone="danger">Overdue</span><span class="num">$1,800.00</span></div>
+      <div class="line"><strong>Asha Mehta</strong><span class="badge" data-tone="success">Paid</span><span class="num">$450.00</span></div>
+      <div class="line"><strong>Bright Orchard</strong><span class="badge" data-tone="warning">Sent</span><span class="num">$2,250.00</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tint" style="padding-block:var(--space-12)">
+  <div class="wrap proof">
+    <div><strong>11 days</strong><span class="muted">average time to get paid</span></div>
+    <div><strong>3 steps</strong><span class="muted">from draft to sent</span></div>
+    <div><strong>0 fees</strong><span class="muted">on the free plan</span></div>
+  </div>
+</section>
+<section id="how">
+  <div class="wrap">
+    <h2>One simple path from work to paid</h2>
+    <div class="card-grid aligned">
+      <article class="card"><span class="eyebrow">Step 1</span><h3>Add the client and amount</h3><p>Two fields, saved automatically.</p><span></span></article>
+      <article class="card"><span class="eyebrow">Step 2</span><h3>Send with one click</h3><p>The client gets a clean page they can pay from on any phone.</p><span></span></article>
+      <article class="card"><span class="eyebrow">Step 3</span><h3>Let reminders do the chasing</h3><p>Polite follow-ups stop the moment they pay.</p><span></span></article>
+    </div>
+    <blockquote class="quote" style="margin-block-start:var(--space-12)">"I stopped dreading Fridays. The invoices go out and the money shows up."<footer class="muted" style="font-size:var(--text-sm);font-family:var(--font-sans);margin-block-start:var(--space-2)">Sample testimonial for this fictional demo</footer></blockquote>
+  </div>
+</section>
+<section id="pricing" class="section-tint">
+  <div class="wrap">
+    <h2>Simple pricing</h2>
+    <p class="lede">Start free. Upgrade when your team grows.</p>
+    <div class="card-grid aligned">
+      <article class="card"><h3>Solo</h3><p class="price">$9<small> / month</small></p><ul class="list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>1 seat</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Unlimited invoices</li></ul><div><a class="btn" data-variant="secondary" href="saas.html" style="inline-size:100%">Start free</a><p class="reassure">Cancel anytime</p></div></article>
+      <article class="card" data-featured="true"><h3>Team <span class="badge" data-tone="success">Popular</span></h3><p class="price">$24<small> / month</small></p><ul class="list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>5 seats</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Roles and approvals</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Priority support</li></ul><div><a class="btn" href="saas.html" style="inline-size:100%">Start free</a><p class="reassure">No card needed</p></div></article>
+      <article class="card"><h3>Studio</h3><p class="price">$59<small> / month</small></p><ul class="list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>15 seats</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Audit log</li></ul><div><a class="btn" data-variant="secondary" href="saas.html" style="inline-size:100%">Start free</a><p class="reassure">Cancel anytime</p></div></article>
+    </div>
+  </div>
+</section>
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details class="accordion"><summary>Do my clients need an account?</summary><p>No. They open a link and pay.</p></details>
+    <details class="accordion"><summary>Can I cancel any time?</summary><p>Yes. Cancel in two clicks and export your data for 30 days.</p></details>
+    <details class="accordion"><summary>Is my data private?</summary><p>Your invoices are visible only to you and the client you send them to.</p></details>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>Ledgerly is a fictional product for demonstrating the Anogre skill.</span><a href="index.html">Back to the Anogre showcase</a></div></footer>
+<script src="demo.js"></script>
+</body>
+</html>

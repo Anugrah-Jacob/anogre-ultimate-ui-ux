@@ -273,6 +273,12 @@ def audit_slop(text, path):
     m = re.search(r"\b(indigo|violet|purple)-(400|500|600|700)\b", text)
     if m:
         out.append(Issue("warn", "default-indigo", "Tailwind default indigo/violet/purple class found; define your own palette in the theme.", path, ln(m)))
+    m = re.search(r"<pre\b", text, re.I)
+    if m and not re.search(r"copy|clipboard|enhance\.js", text, re.I):
+        out.append(Issue("info", "code-copy", "Code/command block without a copy button; add assets/enhance.js or a copy control.", path, ln(m)))
+    m = re.search(r"font-family\s*:[^;{}]*(comic sans|papyrus|brush script)", text, re.I)
+    if m:
+        out.append(Issue("warn", "font-choice", "Novelty font used; prefer a clean, readable family.", path, ln(m)))
     m = re.search(r"lorem ipsum|dolor sit amet", text, re.I)
     if m:
         out.append(Issue("error", "lorem", "Placeholder lorem ipsum text; write real copy.", path, ln(m)))

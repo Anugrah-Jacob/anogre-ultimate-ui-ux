@@ -9,6 +9,18 @@ python3 scripts/audit.py <path>
 ```
 Fix all errors and warnings. Covers semantics, labels, alt, viewport, focus-outline removal, `px` fonts, reduced-motion, fixed heights, plus slop tells (gradient text, default indigo, emoji icons, lorem ipsum).
 
+## Browser strategy (use the agent's own browser first)
+
+Many agents ship their own browser control (a built-in browser pane, a browser extension, a Playwright or DevTools tool, computer use). **Prefer those. Fall back to our own tooling only when none exists.**
+
+1. **Agent's own browser available**: open the page there, resize to 320, 375, 768 and 1280 wide, take screenshots, read the console and failed requests, tab through the page by keyboard, set `prefers-reduced-motion` and dark scheme if the tool allows, and click through your flow. For numeric checks, run our in-page script in that browser:
+   `python3 scripts/uxtest.py --print-js` prints a JavaScript function (overflow, tap targets, contrast, tiny text, image dimensions, first-view buttons). Evaluate it with the browser's JS tool and read the JSON.
+   `python3 scripts/uxtest.py --checklist` prints the manual steps.
+2. **No browser tool, but a shell and Playwright**: run `python3 scripts/uxtest.py <url-or-file>` (headless Chromium, no tool needed).
+3. **Neither**: run `scripts/audit.py` and read the code at each breakpoint; say plainly that rendering was not tested.
+
+Always say which path you used in the report.
+
 ## Level 1: Rendered audit (needs a browser)
 
 ```

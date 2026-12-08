@@ -13,9 +13,7 @@ import json, os, sys, time, pathlib
 try:
     from playwright.sync_api import sync_playwright
 except Exception:
-    print("Playwright for Python is not installed. Run: pip install playwright && playwright install chromium\n"
-          "Fallback: run scripts/audit.py and review each breakpoint by hand.")
-    sys.exit(2)
+    sync_playwright = None
 
 JS_PAGE = r"""
 () => {
@@ -67,6 +65,19 @@ JS_FOCUS = r"""
   const ring = (s.outlineStyle!=='none' && parseFloat(s.outlineWidth)>0) || (s.boxShadow && s.boxShadow!=='none');
   return {name, ring, inView: r.bottom>0 && r.top<innerHeight, key: e.tagName+(e.id||'')+Math.round(r.top)+'-'+Math.round(r.left)}; }
 """
+
+CHECKLIST = """Manual rendered checklist (use your agent's own browser):
+1. Open the page. Resize to 320, 375, 768, 1280 wide. Screenshot each. Any horizontal scroll? Clipped or overlapping content?
+2. Console: any errors or failed requests? Reload on a throttled network if possible.
+3. Keyboard: press Tab through the page. Is the order logical? Is focus always visible? Any trap? Can you open/close dialogs and menus with Esc/Enter/Space?
+4. Text 200%: set root font-size to 200%. Anything overflow or clip?
+5. Reduced motion and dark scheme: emulate both. Infinite animations stopped? Contrast fine?
+6. First view: is there one obvious primary action? Can a stranger say what this is in 5 seconds?
+7. Tap targets (>= 44px recommended, 24px minimum) and text size (>= 16px body).
+8. Loading, empty and error states: trigger each. Are they designed, honest and recoverable?
+9. Run the in-page script (uxtest.py --print-js) and read the numbers.
+10. Run flows: core task, error path, recovery path. Count steps and dead ends."""
+
 
 def target(arg):
     if arg.startswith(("http://", "https://", "file://")): return arg
@@ -191,6 +202,14 @@ def run_flow(browser, base, flowfile, outdir):
 
 def main():
     a = sys.argv[1:]
+    if "--print-js" in a:
+        print("// Evaluate in any browser (agent browser tool, DevTools console). Returns JSON findings.\n(" + JS_PAGE.strip() + ")()"); return 0
+    if "--checklist" in a:
+        print(CHECKLIST); return 0
+    if sync_playwright is None:
+        print("Playwright for Python is not installed. Run: pip install playwright && playwright install chromium\n"
+              "Alternatives: use your agent's own browser tool with `--print-js` and `--checklist`, or run scripts/audit.py and review each breakpoint by hand.")
+        return 2
     if not a or a[0].startswith("--"):
         print(__doc__); return 0
     url = target(a[0])

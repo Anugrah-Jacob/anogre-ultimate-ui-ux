@@ -24,7 +24,9 @@ It prints the mode, the detected stack and the 3-4 references to load, in order,
 | A specific component (menu, dialog, table, form control) | `references/components.md`, `assets/components.css` |
 | Landing page, app genre, onboarding, retention, copy | `references/product-patterns.md` |
 | Spacing, type, color, shadow, icon numbers | `references/visual-system.md`, `assets/tokens.css` |
-| Palette, balance, rhythm, hierarchy by composition | `references/composition-and-color.md` |
+| Palette, balance, rhythm, flow, grids, pattern, shape psychology | `references/composition-and-color.md` |
+| Cards, loading states, skeletons, spinners, progress | `references/cards-and-loading.md` |
+| Icons, copy buttons on code/commands, fonts and type choices | `references/icons-and-type.md`, `assets/enhance.js` |
 | HTML/CSS/JS, a11y, forms, performance | `references/modern-web-platform.md` |
 | Animation, scroll, video, mobile web craft | `references/motion.md` |
 | Native mobile, charts, tables, AI chat UIs | `references/mobile-and-data.md` |
@@ -104,7 +106,7 @@ If a design system, DESIGN.md, tokens or component library exist, read and obey 
 
 **Phase 3 - Tokens.** Color (light and dark), type scale, 4-pt spacing, radius, shadow, motion, z-index. Start from `assets/tokens.css`; translate to the stack with `stacks.md`. No raw hex, magic numbers or ad-hoc durations inside components.
 
-**Phase 4 - Components and states.** Native elements first; each component with default, hover, pressed, focus-visible, disabled, loading, error as relevant (`components.md`, `assets/components.css`). Reuse the project's library.
+**Phase 4 - Components and states.** Native elements first; icons in their usual places with one consistent set (Material Symbols by default), a copy button on every code, command, key and link block (`assets/enhance.js`), and clean fonts (max two families), cards that group one thing, and the right loader for each wait (`cards-and-loading.md`); each component with default, hover, pressed, focus-visible, disabled, loading, error as relevant (`components.md`, `assets/components.css`). Reuse the project's library.
 
 **Phase 5 - Motion.** Purpose, brand expression, cohesion (`motion.md`). Reduced motion honored.
 
@@ -115,6 +117,8 @@ If a design system, DESIGN.md, tokens or component library exist, read and obey 
 ## 7. Verify with tests (agent UX testing)
 
 Use the highest level your environment allows; details in `references/agent-ux-testing.md`.
+
+**Browser control: use the agent's own browser tools first** (built-in browser, browser extension, Playwright/DevTools tool, computer use) to open the page, resize, screenshot, read the console and tab through it. `uxtest.py --print-js` and `--checklist` give any browser the same checks. Only if the agent has no browser, run `uxtest.py` (our own headless Playwright); if that is missing too, run the static audit and say rendering was not tested.
 
 | Level | Command or method | Needs |
 |---|---|---|
@@ -135,6 +139,9 @@ Look at the screenshots. Fix, rerun, then report. With no shell, apply the check
 - Targets 44x44 on touch (24 absolute minimum); primary mobile action in the thumb zone.
 - Durations: micro 100-200 ms, components 200-300 ms, large 300-500 ms; ease-out in, ease-in out.
 - Shadows soft and low; in dark mode use lighter surfaces for elevation.
+- Icons: one set, one weight, usual places (search, close, copy, menu, chevrons); never emoji. Anything copyable gets a copy button that confirms "Copied".
+- Loading: nothing under 100 ms, busy control for short waits, skeleton when the shape is known, progress when the length is known; always design empty, error and timeout states too.
+- Fonts: one clean family (two max), variable, `font-display: swap`, tabular numbers in data.
 - Forms: visible labels, one column, inline validation after blur, helpful errors, correct `autocomplete` and `inputmode`.
 
 ## 9. Anti-slop (do not ship)

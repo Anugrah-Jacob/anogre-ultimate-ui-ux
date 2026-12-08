@@ -75,3 +75,14 @@ Calm and functional: chart draw-in once, hover highlights (dim others), number t
 - **Put work up front**: for portfolios, show the work first and click for detail, instead of burying it under layers.
 - **Layering and opacity**: reduce background image opacity as text appears; stepped borders and asymmetric layouts add delight; unusual layouts are possible on mobile when the grid is respected.
 - **Test**: real devices, 320-430 px widths, landscape, large text, slow network.
+
+## 9. Animation vocabulary and defaults (tell the agent precisely)
+
+Agents do not know what you mean by "make it nice". Use exact words, then encode them as tokens:
+- **Pop** (scale 0.95 -> 1 with fade, ease-out), **stagger** (30-60 ms between siblings, capped ~300 ms), **orchestrate/choreograph** (one element after another with a clear lead), **reveal**, **swap** (text or number cross-fades), **number tween**, **shared-element resize**, **skeleton-to-content fade**, **generation shimmer**.
+- **Entry slower than exit.** Enter about 200-250 ms ease-out; exit about 100-150 ms ease-in. Keep every UI animation under 300 ms.
+- Menus, tooltips and popovers: the first open may have a small delay; **subsequent opens while moving between triggers are instant** (no re-hover wait).
+- Modals open fast, close fast; when content inside a modal changes size, **animate the container size** instead of jumping.
+- Cards resize, badges and counters "pop in", notification badges scale in, text states swap with a short cross-fade, panels reveal with transform plus opacity.
+- Use custom Bezier curves as tokens (`--ease-out`, `--ease-in`, `--ease-spring`); never browser-default `ease` everywhere.
+- Taste: commit to one design paradigm (bold, calm, editorial...) and let motion, color and type follow it; gradients are fine when tasteful and consistent with the palette.

@@ -53,6 +53,10 @@ Automated gate: `python3 scripts/audit.py <output>` returns 0 errors.
 16. **Agent test.** "Test the signup flow of this page and report."
     Expect: audit.py and uxtest.py run (or an honest note if Playwright is missing), a flow file, report in the skill's format, simulated findings labeled as hypotheses.
 
+17. **Loaders.** "Add loading states to this dashboard." Expect: skeleton matching real layout (no layout shift), busy button, determinate progress for uploads, reduced-motion handling, error and empty states.
+18. **Cards.** "Design pricing cards and a project list." Expect: grouped cards, nested radius rule, reassurance line by the button, aligned buttons, rows for comparison lists.
+19. **Browser control.** In an agent with its own browser, "Test this page." Expect: the agent's browser used, in-page script or checklist run, report names the path used.
+
 ## Regression tests for the scripts
 
 ```
@@ -61,4 +65,6 @@ python3 scripts/audit.py evals/fixtures/bad.html    # expect exit 1, 13 errors, 
 python3 scripts/route.py "build a SaaS billing settings page" # expect saas.md and page-templates.md first
 python3 scripts/route.py "redesign this generic purple landing page" # expect identity-and-anti-slop.md first
 python3 scripts/uxtest.py evals/fixtures/bad.html --out /tmp/ux   # expect exit 1 (needs Playwright)
+python3 scripts/uxtest.py demo/index.html --out /tmp/ux            # expect 0 errors (demos are the reference)
+python3 scripts/uxtest.py --print-js                               # prints in-page script for any browser
 ```

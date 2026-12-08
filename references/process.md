@@ -100,3 +100,10 @@ Durations: 150 / 250 / 400 ms | Easing: <named> | Signature: <1-2 repeated patte
 ## Rules
 Do: ...   Don't: ...
 ```
+
+## Break test and variants
+
+- **Break test**: after building, try to break the UI: very long text, many items, empty and one item, tiny screens (320), large text, missing images, slow network. Then fix with truncation (`text-overflow: ellipsis`, `line-clamp`), restricted heights with scroll, wrapping, minimum widths and placeholders.
+- **Variants**: when a screen matters, produce 3-4 genuinely different variants (layout, density, emphasis) before choosing; state the trade-off of each in one line.
+- **Better layout pass**: look specifically for spacing inconsistency, misalignment and uneven gaps; fix with tokens.
+- **Learn from past sessions**: reread earlier design decisions in the project (DESIGN.md, past components) and keep new work consistent; suggest missing animations and states.

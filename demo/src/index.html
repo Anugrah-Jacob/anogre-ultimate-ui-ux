@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Anogre Ultimate UI/UX: open-source UI/UX skill for AI agents</title>
+<meta name="description" content="An open-source UI/UX skill that makes any AI agent build usable SaaS products and websites, then test them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Urbanist:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/components.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anogre<span>.</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="#capabilities">Capabilities</a>
+      <a class="hide-sm" href="#loaders">Loaders</a>
+      <a class="hide-sm" href="#cards">Cards</a>
+      <a href="#demos">Demos</a>
+      <a href="https://github.com/Anugrah-Jacob/anogre-ultimate-ui-ux" rel="noopener">GitHub</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow" data-icon="code">Open-source UI/UX skill for AI agents</span>
+    <h1>Build interfaces people can use, <span class="hl">not just screens that look finished.</span></h1>
+    <p class="lede">AI-generated interfaces often look polished while missing what users need: expectations, accessible interactions, loading and error states. Anogre gives your agent a practical process to understand the task, decide clearly, build in your stack, and check its work.</p>
+    <pre data-shell><code>npm i anogre-ultimate-ui-ux
+npx anogre-ui-ux init</code></pre>
+    <div class="hero-cta">
+      <a class="btn" href="#demos">See it work <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn" data-variant="secondary" href="https://www.npmjs.com/package/anogre-ultimate-ui-ux" rel="noopener">npm package</a>
+    </div>
+    <p class="muted" style="margin:0;font-size:var(--text-sm)">Free and MIT licensed. No account needed.</p>
+    <ul class="chips" aria-label="Works with">
+      <li>Skill-folder agents</li><li>AGENTS.md</li><li>Cursor</li><li>GitHub Copilot</li><li>Gemini</li><li>Windsurf</li><li>Any tech stack</li>
+    </ul>
+  </div>
+</section>
+
+<section id="capabilities" class="section-tint">
+  <div class="wrap">
+    <h2>Everything an agent needs to <span class="hl">ship a usable product</span></h2>
+    <p class="lede">Seventeen focused guides, a task router, an audit and browser tests. The agent loads only the few parts each task needs.</p>
+    <div class="card-grid aligned">
+      <article class="card wide" data-featured="true">
+        <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></div>
+        <h3>Designs for what users expect and feel</h3>
+        <p>Before any pixels, the agent fills an Expectation Table: what users expect, what they see first, where they click, how they feel when it works or fails, and how they recover.</p>
+      </article>
+      <article class="card"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div><h3>SaaS playbook</h3><p>Activation, onboarding, IA, dashboards, settings, billing, roles and overlays.</p><a class="stretched" href="#demos">Open SaaS demo</a></article>
+      <article class="card"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></div><h3>Escape the generic look</h3><p>Point of view, identity and a 60-second slop check.</p><a class="stretched" href="landing.html">Open landing demo</a></article>
+      <article class="card"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></div><h3>Cards and loaders</h3><p>Card rules, skeletons, spinners and progress picked by wait time.</p><a class="stretched" href="#loaders">See the loaders</a></article>
+      <article class="card"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-type"/></svg></div><h3>Icons and type</h3><p>Standard icon places, automatic copy buttons, clean fonts.</p><a class="stretched" href="#copy">See copy buttons</a></article>
+      <article class="card"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></div><h3>Context and inclusion</h3><p>Language, RTL, low bandwidth, low literacy, WCAG 2.2 AA.</p></article>
+      <article class="card"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Tests for agents</h3><p>Static audit, browser tests, flow tests, heuristics and persona walks.</p><a class="stretched" href="#tools">See the tools</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="loaders">
+  <div class="wrap">
+    <h2>Pick the loader by how long the wait is</h2>
+    <p class="lede">Nothing under 100 ms, a busy button for short waits, a skeleton when the shape is known, progress when the length is known. Press the buttons to see each one.</p>
+    <div class="split">
+      <div class="lab">
+        <h3>Skeleton, then content</h3>
+        <div class="toolbar"><button class="btn" data-variant="secondary" type="button" data-reload="sk">Reload</button><span class="muted" style="font-size:var(--text-sm)">Same shape as the real content, so nothing shifts.</span></div>
+        <div id="sk" data-loader aria-busy="true" class="lab-row">
+          <div class="when-loading" style="display:grid;gap:var(--space-3)" aria-hidden="true">
+            <div style="display:flex;gap:var(--space-3);align-items:center"><div class="skeleton skeleton-avatar"></div><div style="flex:1"><div class="skeleton skeleton-text"></div><div class="skeleton skeleton-text"></div></div></div>
+            <div style="display:flex;gap:var(--space-3);align-items:center"><div class="skeleton skeleton-avatar"></div><div style="flex:1"><div class="skeleton skeleton-text"></div><div class="skeleton skeleton-text"></div></div></div>
+          </div>
+          <ul class="when-loaded list" style="gap:var(--space-3)">
+            <li style="align-items:center"><span class="avatar">AM</span><span><strong>Asha Mehta</strong><br><span class="muted">Invoice paid, 2 hours ago</span></span></li>
+            <li style="align-items:center"><span class="avatar">RK</span><span><strong>Ravi Kumar</strong><br><span class="muted">Reminder opened, yesterday</span></span></li>
+          </ul>
+          <p class="status-line" role="status"></p>
+        </div>
+      </div>
+      <div class="lab">
+        <h3>Spinner in a button</h3>
+        <p class="muted" style="margin:0">Width stays fixed, repeat clicks are blocked, and the result is announced.</p>
+        <div class="toolbar"><button class="btn" type="button" data-busy-demo="save-status">Save changes</button><span id="save-status" class="status-line" role="status"></span></div>
+        <h3>Determinate progress</h3>
+        <label for="up" class="muted">Uploading report.pdf</label>
+        <progress id="up" class="progress" max="100" value="64">64%</progress>
+        <h3>Indeterminate and dots</h3>
+        <progress class="progress" aria-label="Working"></progress>
+        <p style="margin:0" role="status"><span class="shimmer-text">Reading your file</span> <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span></p>
+      </div>
+    </div>
+    <div class="lab" style="margin-block-start:var(--space-6)">
+      <h3>Which loader, when</h3>
+      <div style="overflow-x:auto"><table class="plain">
+        <thead><tr><th scope="col">Wait</th><th scope="col">Show</th><th scope="col">Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Under 100 ms</td><td>Nothing</td><td>Instant should feel instant</td></tr>
+          <tr><td>100 ms to 3 s</td><td>Busy control or spinner</td><td>Delay about 150 ms, show at least 400 ms</td></tr>
+          <tr><td>1 to 10 s, shape known</td><td>Skeleton</td><td>Match the layout, static when motion is reduced</td></tr>
+          <tr><td>Known length</td><td>Progress bar</td><td>Show % or steps; never fake it</td></tr>
+          <tr><td>Over 10 s</td><td>Progress, cancel, notify</td><td>Allow background work</td></tr>
+          <tr><td>AI or streaming</td><td>Stream text plus status</td><td>Say what is happening</td></tr>
+        </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="cards" class="section-tint">
+  <div class="wrap">
+    <h2>Cards that group one thing, and rows for comparing</h2>
+    <p class="lede">Picking with your eyes: cards. Comparing numbers or reading names: rows. The same data, both ways.</p>
+    <div class="toolbar" role="group" aria-label="Layout" style="margin-block-end:var(--space-6)">
+      <div class="segmented" id="seg">
+        <label><input type="radio" name="layout" value="cards" checked> Cards</label>
+        <label><input type="radio" name="layout" value="rows"> Rows</label>
+      </div>
+      <span class="muted" style="font-size:var(--text-sm)">Which plan is cheapest per seat? Try both.</span>
+    </div>
+    <div id="plans" class="card-grid aligned">
+      <article class="card"><h3>Solo</h3><p class="price">$9<small> / month</small></p><ul class="list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>1 seat</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Unlimited invoices</li></ul><div><button class="btn" data-variant="secondary" type="button" style="inline-size:100%">Start free</button><p class="reassure">Cancel anytime</p></div></article>
+      <article class="card" data-featured="true"><h3>Team <span class="badge" data-tone="success">Popular</span></h3><p class="price">$24<small> / month</small></p><ul class="list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>5 seats</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Roles and approvals</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Priority support with a longer description that wraps</li></ul><div><button class="btn" type="button" style="inline-size:100%">Start free</button><p class="reassure">No card needed</p></div></article>
+      <article class="card"><h3>Studio</h3><p class="price">$59<small> / month</small></p><ul class="list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>15 seats</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Audit log</li></ul><div><button class="btn" data-variant="secondary" type="button" style="inline-size:100%">Start free</button><p class="reassure">Cancel anytime</p></div></article>
+    </div>
+    <div id="plan-rows" class="rows" hidden role="table" aria-label="Plans">
+      <div class="row" role="row"><strong role="cell">Solo</strong><span role="cell">1 seat</span><span class="num" role="cell">$9.00 / seat</span></div>
+      <div class="row" role="row"><strong role="cell">Team</strong><span role="cell">5 seats</span><span class="num" role="cell">$4.80 / seat</span></div>
+      <div class="row" role="row"><strong role="cell">Studio</strong><span role="cell">15 seats</span><span class="num" role="cell">$3.93 / seat</span></div>
+    </div>
+    <p class="muted" style="font-size:var(--text-sm)">Buttons and feature lists align across cards with subgrid. The recommended plan has a colored border and lighter surface, so the choice is half made before reading.</p>
+  </div>
+</section>
+
+<section id="copy">
+  <div class="wrap">
+    <h2>Copy buttons appear on their own</h2>
+    <p class="lede">Every code block and copyable value gets a one-click copy control, with a clear "Copied" confirmation and a screen-reader announcement. Icons sit where users expect them.</p>
+    <div class="split">
+      <div class="lab">
+        <h3>Commands</h3>
+        <pre data-shell><code>npx anogre-ui-ux route "build a billing page" --detect .
+npx anogre-ui-ux audit .</code></pre>
+        <h3>Copyable value</h3>
+        <p style="margin:0">API key: <code class="copyable" data-copy="API key" data-copy-text="sk_demo_4f8a1c2e">sk_demo_4f8a1c2e</code></p>
+      </div>
+      <div class="lab">
+        <h3>Usual icons, usual places</h3>
+        <ul class="icon-grid">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>search</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>copy</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>close</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>menu</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>alerts</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>settings</li>
+        </ul>
+        <p class="muted" style="margin:0;font-size:var(--text-sm)">One set, one weight, never emoji. This demo draws a small matching set inline; the skill recommends Material Symbols and shows how to load it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="behavior" class="section-tint">
+  <div class="wrap">
+    <h2>The Expectation Table, for a cancel flow</h2>
+    <p class="lede">What the agent writes down before designing the screen.</p>
+    <div class="lab" style="overflow-x:auto"><table class="plain">
+      <thead><tr><th scope="col">Expects</th><th scope="col">Sees first</th><th scope="col">Clicks first</th><th scope="col">Feels if it works</th><th scope="col">Feels if it fails</th><th scope="col">Recovery</th></tr></thead>
+      <tbody><tr><td>To leave in one or two steps</td><td>Plan and end date</td><td>"Cancel plan"</td><td>Respected, relieved</td><td>Trapped, suspicious</td><td>Undo for 30 days, export data</td></tr></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <h2>Tools the agent runs on itself</h2>
+    <p class="lede">Agents with their own browser control use it. Otherwise the skill's Playwright test runs headless, and the static audit works anywhere.</p>
+    <div class="split">
+      <div class="lab"><h3>1. Route the task</h3>
+<pre data-no-copy><code>$ npx anogre-ui-ux route "build a SaaS billing settings page"
+Mode: build
+Load in this order:
+  references/saas.md
+  references/page-templates.md
+  references/behavior.md</code></pre></div>
+      <div class="lab"><h3>2. Audit the code</h3>
+<pre data-no-copy><code>$ npx anogre-ui-ux audit .
+bad.html: 13 errors, 17 warnings
+good.html: 0 findings</code></pre></div>
+      <div class="lab"><h3>3. Test rendered pages</h3>
+<pre data-no-copy><code>$ npx anogre-ui-ux test index.html
+overflow, tap targets, contrast,
+keyboard walk, 200% text, dark mode,
+CLS and LCP, screenshots</code></pre></div>
+      <div class="lab"><h3>4. Use the agent's own browser first</h3><p class="muted" style="margin:0">Print an in-page script or a manual checklist for any browser tool:</p>
+<pre><code>npx anogre-ui-ux test --print-js
+npx anogre-ui-ux test --checklist</code></pre></div>
+    </div>
+  </div>
+</section>
+
+<section id="demos" class="section-tint">
+  <div class="wrap">
+    <h2>More demos built with the skill</h2>
+    <p class="lede">Each page uses only the skill's tokens and components.</p>
+    <div class="card-grid">
+      <article class="card" data-strength="strong"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div><h3>SaaS dashboard</h3><p>Skeleton loading, table, filters, optimistic actions, empty state, undo toast, dialog form.</p><a class="stretched" href="saas.html">Open demo</a></article>
+      <article class="card" data-strength="strong"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></div><h3>Product landing page</h3><p>Clear hero, proof, pricing cards, FAQ and a calm mobile layout.</p><a class="stretched" href="landing.html">Open demo</a></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span><a class="brand" href="index.html" style="min-block-size:0">Anogre<span>.</span></a><br>Ultimate UI/UX. MIT licensed. Independent software, connected by design.</span>
+    <span><a href="https://github.com/Anugrah-Jacob/anogre-ultimate-ui-ux" rel="noopener">GitHub</a> · <a href="https://www.npmjs.com/package/anogre-ultimate-ui-ux" rel="noopener">npm</a></span>
+  </div>
+</footer>
+<script src="demo.js"></script>
+<script src="../../assets/enhance.js"></script>
+<script>
+(function(){
+  var cards=document.getElementById("plans"), rows=document.getElementById("plan-rows");
+  document.querySelectorAll('input[name="layout"]').forEach(function(r){ r.addEventListener("change", function(){
+    var isRows = r.value==="rows" && r.checked; if(!r.checked) return;
+    cards.hidden = isRows; rows.hidden = !isRows; (isRows?rows:cards).classList.add("fade-in");
+  }); });
+})();
+</script>
+</body>
+</html>

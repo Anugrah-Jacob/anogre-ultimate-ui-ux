@@ -54,3 +54,47 @@ Design principles decide what the eye should do; composition decides where thing
 | Dark mode | same hues, adjusted lightness; lighter surfaces for elevation; lower border contrast |
 | Charts | colorblind-safe categorical set, up to about 6 series; color encodes meaning |
 | Imagery | color-graded to the palette; text area calm or scrimmed |
+
+## 5. Movement and flow (guide the eye in levels)
+
+1. **Direct guidance**: arrows, gaze, lines, a bridge element pointing to the CTA. Obvious and fine for simple pieces.
+2. **Hierarchy flow**: larger and bolder first, then medium, then small; size and contrast create an invisible path with no arrows.
+3. **Layered flows**: a main route plus small side loops (extra detail) that return to the main path; more time on the page, but keep secondary paths weaker than the primary.
+4. **Implied motion**: repetition, progressive scaling, blur, tapered patterns and diagonals make still layouts feel alive.
+5. **Flow disruption**: one deliberate interruption (a rotated block, an off-grid element) forces re-engagement; intentional, never random.
+6. **Temporal flow (rhythm)**: sequence impact, linger, release: a fast hero, slower detail, then empty space. Plan how long the eye lingers per section on pages too.
+
+Where the eye ends is where the action goes: the CTA sits at the natural end of the scan path (often bottom-right of a block in left-to-right cultures).
+
+## 6. Grids
+
+- A grid decides hierarchy: span more columns for what matters. Align most things to it, then break it with one deliberate element for contrast.
+- Types: column (web default, 4/8/12), modular (product cards, dashboards; vary module size to promote featured items), baseline (type aligned to a rhythm unit, e.g. 4 or 8 px), manuscript (single column for reading), hierarchical, asymmetric (hero takes more space), square (galleries), compound (columns plus modules), rule of thirds for placement.
+- Sub-divide for detail (a 12-col grid that supports 2, 3, 4, 6 splits). Grids create white space on purpose: decide which cells stay empty.
+- Keep line length 60-80 characters through column width, not by accident.
+- Golden ratio (about 1:1.618) is a starting proportion, not a law.
+
+## 7. Leverage point, rhythm, friction, transferability
+
+- **Leverage point**: the one thing that must be seen first. Make it dominant with scale, contrast, position and isolation; push everything that competes with it back.
+- **Internal rhythm**: consistent margins, gutters and alignment build trust; one well-placed disruption re-engages attention. Fast rhythm for skimmable content, slower for dense content.
+- **Friction and flow**: tight spacing, overlap or odd cuts can add energy in small doses ("seasoning"); keep flow zones clear so reading never breaks. Bad friction hides the message.
+- **Transferability**: the design must hold when shrunk, on light and dark backgrounds, and across mobile, print and motion. Test at thumbnail size.
+
+## 8. Pattern, texture and sensory cues
+
+- Pattern is repeated elements creating a consistent theme; it should enhance the design, not become it. Overuse feels clunky and hides the message. Use it for unity (shared texture across type and illustration), not decoration.
+- Texture communicates quality and character (wood = natural and warm, linen or emboss = premium, grain = human and crafted). Repeat one or two sensory cues (grain, gradient, light direction, rhythm) across the product as a recognition loop.
+- Nostalgia: pair familiar period cues (color tone, texture, type) with modern rhythm.
+- Emotional clarity: one emotion per design (calm, defiance, joy, power); anchor color, shape, type and space to it; a stranger should feel it in under a second. Sitting in the middle is forgettable.
+
+## 9. Psychology techniques for layouts (use ethically)
+
+- Cleaner, simpler layouts first (Gestalt: proximity, similarity, continuity, figure-ground); remove clutter before adding technique.
+- Emphasis: make one phrase bold or accented; use urgency or "do not miss" language only when true and never to deceive.
+- Reserve one accent color for the key element (the "red dot" principle); too many urgent elements cancel each other. Notification dots work through color salience and variable reward; use sparingly and never to manufacture compulsion.
+- Show the desire first, then the offer (bait then information) when the scan path is top to bottom.
+- Hand-drawn and illustrated elements signal authenticity and warmth; use them where "handmade" is the promise.
+- Type that speaks the audience's language: modern clean sans for fast, trendy audiences; serif for heritage; avoid playful faces on serious or fast niches.
+- Color theory works at the level of the majority, not everyone: warm yellow and orange read as happy; complementary contrast makes the product stand out; bright high-contrast palettes lift click-through in feeds. Test with real audiences (A/B) rather than assuming.
+- Hidden or subliminal tricks are fine only when harmless and clever (a hidden shape that rewards a second look); never manipulate below awareness against the user's interest.
